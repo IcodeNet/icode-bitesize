@@ -1,7 +1,7 @@
 {
   "name": "iCode Bitesize",
   // Node.js 22 (the course needs 22.13 or later) with git. A course that needs more tools adds devcontainer features here.
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
   // Once, when the codespace is created: the pinned engine and the course dependencies.
   "postCreateCommand": "cd course && npm run setup",
   // Each time a client attaches, after setup: `npm start` in a terminal of its own, unless the workshop is already
