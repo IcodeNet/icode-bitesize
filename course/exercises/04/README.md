@@ -35,7 +35,7 @@ client                                   server
 
 **Never trust arguments.** The model writes them, and a model can be wrong or be steered by text it has read. Validate every call against the schema before running anything.
 
-A real server also answers `initialize` and talks over a transport such as standard input and output. An SDK handles those parts; the tool logic you write here stays the same.
+A real server on revision 2025-11-25 also answers `initialize` and talks over a transport such as standard input and output. An SDK handles those parts; the tool logic you write here stays the same.
 
 ## Check questions
 
