@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "title": "An MCP tool in 50 lines",
+  "description": "Learn what an MCP tool is, then write a small JSON-RPC handler for tools/list and tools/call that validates arguments against the tool's JSON Schema.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ],
+  "task": "Implement validateArguments and handle in index.ts, then run the tests."
+}

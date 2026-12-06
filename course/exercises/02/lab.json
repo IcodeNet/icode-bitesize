@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "title": "Your first eval",
+  "description": "Build a golden set with exact, contains and regex checks, measure a pass rate, and stop regressions with a gate, all against a scripted fake model.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ],
+  "task": "Implement runCheck, runEval and gate in index.ts, then run the tests."
+}

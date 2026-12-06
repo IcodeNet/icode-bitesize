@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "title": "Write a CLAUDE.md",
+  "description": "Learn what belongs in a project instructions file, then write a checker that scores a CLAUDE.md draft and a function that renders a starter one.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ],
+  "task": "Implement scoreClaudeMd and renderClaudeMd in index.ts, then run the tests."
+}
