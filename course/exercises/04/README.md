@@ -31,7 +31,7 @@ client                                   server
   │ ◄───────────────────────────────────────│
 ```
 
-**Two kinds of failure.** A problem with the request itself (an unknown method, an unknown tool, a message that is not JSON-RPC) is a JSON-RPC `error` with a standard code. A problem the model can fix by trying again (wrong arguments, a tool that fails) comes back as a normal `result` with `isError: true` and a message in `content`, so the model can read it and correct its call. This split follows MCP specification revision 2025-11-25, which treats input validation errors as tool execution errors. A newer revision, 2026-07-28, exists; check its changelog before you build against the current protocol.
+**Two kinds of failure.** A problem with the request itself (an unknown method, an unknown tool, a message that is not JSON-RPC) is a JSON-RPC `error` with a standard code. A problem the model can fix by trying again (wrong arguments, a tool that fails) comes back as a normal `result` with `isError: true` and a message in `content`, so the model can read it and correct its call. This split follows MCP specification revision 2025-11-25, which treats input validation errors as tool execution errors. A newer revision, 2026-07-28, exists; check [its changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) before you build against the current protocol.
 
 **Never trust arguments.** The model writes them, and a model can be wrong or be steered by text it has read. Validate every call against the schema before running anything.
 
