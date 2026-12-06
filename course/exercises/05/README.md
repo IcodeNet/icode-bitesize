@@ -9,7 +9,7 @@ A prompt leaves your application. Depending on your set-up it may be sent to a p
 **What to keep out:**
 
 - **Personal data:** email addresses, phone numbers, names with addresses, account numbers.
-- **Payment data:** card numbers. These carry their own strict handling rules, and almost no task needs the real number.
+- **Payment data:** card numbers. These fall under the PCI DSS card-data security standard, and almost no task needs the real number.
 - **Secrets:** API keys, tokens and passwords. A key in a prompt can end up in a log that many people can read, and a model can repeat it in an answer.
 
 **Redact, then restore.** Most tasks need to know *that* there is an email address, not *which* one. Replace each value with a placeholder before the prompt is sent, keep a private map from placeholder to value, and put the values back into the model's reply only where your code needs them:
@@ -22,7 +22,7 @@ A prompt leaves your application. Depending on your set-up it may be sent to a p
 
 **Stable placeholders.** The same value gets the same placeholder for the whole conversation. Then the model can still tell that two messages are about the same person, and a reply that mentions `[EMAIL_1]` restores correctly.
 
-**Check, don't just match.** A pattern of 16 digits also matches order numbers. Card numbers end with a **Luhn check digit**: double every second digit from the right (subtracting 9 from any result over 9), add everything up, and a valid number gives a total that ends in 0. Checking it removes most false alarms. Phone numbers get a similar check: a UK number is `0` or `+44` followed by exactly ten more digits.
+**Check, don't just match.** A pattern of 16 digits also matches order numbers. Card numbers end with a **Luhn check digit**: double every second digit from the right (subtracting 9 from any result over 9), add everything up, and a valid number gives a total that ends in 0. Checking it removes most false alarms. Phone numbers get a similar check. Most UK numbers are `0` or `+44` followed by ten more digits, and this lab checks only that shape: a simplification, because some UK numbers have nine digits after the `0`.
 
 **Know the limits.** Patterns catch structured values. They miss a name in free text or an address written out in words. Treat a redactor as one layer, next to collecting less data in the first place.
 

@@ -31,7 +31,7 @@ client                                   server
   │ ◄───────────────────────────────────────│
 ```
 
-**Two kinds of failure.** A problem with the request itself (an unknown method, an unknown tool, a message that is not JSON-RPC) is a JSON-RPC `error` with a standard code. A problem the model can fix by trying again (wrong arguments, a tool that fails) comes back as a normal `result` with `isError: true` and a message in `content`, so the model can read it and correct its call.
+**Two kinds of failure.** A problem with the request itself (an unknown method, an unknown tool, a message that is not JSON-RPC) is a JSON-RPC `error` with a standard code. A problem the model can fix by trying again (wrong arguments, a tool that fails) comes back as a normal `result` with `isError: true` and a message in `content`, so the model can read it and correct its call. This split follows MCP specification revision 2025-11-25, which treats input validation errors as tool execution errors.
 
 **Never trust arguments.** The model writes them, and a model can be wrong or be steered by text it has read. Validate every call against the schema before running anything.
 
@@ -100,5 +100,5 @@ Add a second tool with a required string argument and an optional boolean, and w
 ## Further reading
 
 - [Model Context Protocol documentation](https://modelcontextprotocol.io)
-- [MCP specification: tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+- [MCP specification: tools (revision 2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
 - [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)

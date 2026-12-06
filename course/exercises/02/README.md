@@ -81,4 +81,5 @@ Copy the harness into a project, swap `scriptedModel` for a real model call, and
 
 ## Further reading
 
-- [Create strong empirical evaluations](https://docs.claude.com/en/docs/test-and-evaluate/develop-tests)
+- [Langfuse 101, a hands-on guide to tracing and evals](https://github.com/IcodeNet/langfuse-101)
+- [Langfuse scores data model](https://langfuse.com/docs/evaluation/scores/data-model)

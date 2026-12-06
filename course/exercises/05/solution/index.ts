@@ -29,7 +29,7 @@ export function luhnValid(digits: string): boolean {
   return sum % 10 === 0;
 }
 
-/** True when the text is a UK number: +44 and 10 more digits, or 0 and 10 more digits. */
+/** True when the text has the UK number shape this lab checks: +44 or 0, then 10 more digits. */
 export function isUkPhone(text: string): boolean {
   const digits = text.replace(/[^\d]/g, "");
   return text.startsWith("+44") ? /^44\d{10}$/.test(digits) : /^0\d{10}$/.test(digits);

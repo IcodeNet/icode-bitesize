@@ -24,7 +24,7 @@ export function luhnValid(digits: string): boolean {
   throw new Error("Not implemented: luhnValid");
 }
 
-/** True when the text is a UK number: +44 and 10 more digits, or 0 and 10 more digits. */
+/** True when the text has the UK number shape this lab checks: +44 or 0, then 10 more digits. */
 export function isUkPhone(text: string): boolean {
   // TODO: count the digits only; spaces and dashes are allowed.
   throw new Error("Not implemented: isUkPhone");

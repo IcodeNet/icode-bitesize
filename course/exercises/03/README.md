@@ -13,7 +13,7 @@ Langfuse, an open-source observability platform for LLM applications, uses these
   - **Span:** a unit of work with a start and an end, such as a tool call or a database query.
   - **Generation:** a span that is a model call. It also records the model, the token usage and the cost.
   - **Event:** a single moment with no duration, such as "cache miss".
-- **Score:** a judgement attached to a trace or an observation: a number, a category or true/false. It comes from a user's thumbs-up, a person reviewing, or an automated eval like the one in Bitesize 2.
+- **Score:** a judgement attached to a trace, an observation, a session or a dataset run: a number, a category, true/false or text. It comes from a user's thumbs-up, a person reviewing, or an automated eval like the one in Bitesize 2.
 
 ```text
 trace  "support question"
@@ -26,7 +26,7 @@ trace  "support question"
 score  helpfulness = 0.8
 ```
 
-**Exports are flat.** An API or file export gives you one row per observation, in no useful order, each pointing at its parent with `parentObservationId`. To read it the way the trace view shows it, rebuild the tree.
+**Exports are flat.** An API or file export gives you one row per observation, in no useful order, each pointing at its parent with a parent observation id (`parentObservationId` in this lab). To read it the way the trace view shows it, rebuild the tree.
 
 **Latency is wall-clock time.** The trace's latency is from the first start to the last end, not the sum of the steps: child steps run inside their parent, and some run in parallel.
 
@@ -62,10 +62,10 @@ explanation: >-
 
 ```question
 id: trace-score
-prompt: Where does a score attach in Langfuse, and what can produce one?
+prompt: Name one thing a score can attach to in Langfuse, and one thing that can produce a score.
 answer: >-
-  To a trace or to an observation in it. A score can come from user feedback, from a person reviewing the trace, or
-  from an automated evaluation.
+  A trace, an observation, a session or a dataset run. A score can come from user feedback, from a person reviewing
+  the trace, or from an automated evaluation.
 explanation: >-
   Scores turn traces into something you can measure and filter, for example every trace with low helpfulness, so you
   can open the slow or wrong ones and see which step went astray.
@@ -85,5 +85,6 @@ Instrument a small agent of your own with the Langfuse SDK, open a trace in the 
 
 ## Further reading
 
-- [Langfuse documentation](https://langfuse.com/docs)
+- [Langfuse observability data model](https://langfuse.com/docs/observability/data-model)
+- [Langfuse scores data model](https://langfuse.com/docs/evaluation/scores/data-model)
 - [Langfuse 101, a hands-on guide to tracing and evals](https://github.com/IcodeNet/langfuse-101)

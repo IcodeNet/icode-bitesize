@@ -4,7 +4,7 @@ About 20 minutes. No account or API key needed: everything runs on your machine.
 
 ## Concept
 
-A coding agent starts every session knowing nothing about your project. A **project instructions file** is the short note it reads first, so it does not have to guess how to build, test or style your code. Claude Code reads a file named `CLAUDE.md` in the root of the repository at the start of each session, and `/init` writes a first draft for you to edit.
+A coding agent starts every session knowing nothing about your project. A **project instructions file** is the short note it reads first, so it does not have to guess how to build, test or style your code. Claude Code reads a file named `CLAUDE.md` in the root of the repository (or `.claude/CLAUDE.md`) at the start of each session, and `/init` writes a first draft for you to edit.
 
 A good file is short, specific and true. It answers the questions a new teammate asks on day one:
 
@@ -15,7 +15,7 @@ A good file is short, specific and true. It answers the questions a new teammate
 ## Don'ts        what must never happen (edit generated files, commit .env)
 ```
 
-**Keep it short.** Every line is read in every session and competes for attention with the task. A long file buries the rules that matter. Move detail into other files and pull them in with an import: a line such as `@docs/architecture.md` brings that file into the instructions. An import that points at a missing file adds nothing, so check that it resolves.
+**Keep it short.** Every line is read in every session and competes for attention with the task. A long file buries the rules that matter. Move detail that matters only for part of the code into path-scoped rules in `.claude/rules/`, or link to a doc the agent can open when it needs it. An import such as `@docs/architecture.md` organises a long file, but the imported file still loads in every session, so it does not save context. An import that points at a missing file adds nothing, so check that it resolves.
 
 **Never put secrets in it.** The file is committed and shared, and everything in it goes into the model's context. Say *where* a key lives ("set `PAYMENTS_KEY` in `.env`"), never its value.
 
@@ -46,8 +46,8 @@ options:
   - Long files cannot contain imports
 answer: Every line takes up context in every session, and the rules that matter get lost among the ones that do not
 explanation: >-
-  The whole file is loaded each time. Detail that only matters for one area belongs in its own document, imported or
-  linked where it is needed, so the core instructions stay short enough to be followed.
+  The whole file, and every file it imports, is loaded each time. Detail that only matters for one area belongs in a
+  path-scoped rule or a linked doc, so the core instructions stay short enough to be followed.
 ```
 
 ```question
