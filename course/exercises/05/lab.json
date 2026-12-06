@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "title": "Redact before you prompt",
+  "description": "Learn why personal data and secrets stay out of prompts, then write a redactor for emails, UK phone numbers, card numbers and API keys, with stable placeholders and a restore map.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ],
+  "task": "Implement luhnValid, isUkPhone and createRedactor in index.ts, then run the tests."
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "title": "iCode Bitesize: free 15-minute AI engineering labs",
+  "repository": "https://github.com/IcodeNet/icode-bitesize",
+  "tracks": [
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "language": "TypeScript",
+      "runtime": "node",
+      "description": "TypeScript on Node.js 22 with Vitest: the course's default track, with every lab.",
+      "requires": {
+        "tool": "Node.js",
+        "minVersion": "22.13.0",
+        "installUrl": "https://nodejs.org/en/download"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "bitesize-1",
+      "title": "Bitesize 1 · Write a CLAUDE.md",
+      "exercises": [
+        {
+          "id": "write-a-claude-md",
+          "title": "Write a CLAUDE.md",
+          "steps": [
+            "01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitesize-2",
+      "title": "Bitesize 2 · Your first eval",
+      "exercises": [
+        {
+          "id": "your-first-eval",
+          "title": "Your first eval",
+          "steps": [
+            "02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitesize-3",
+      "title": "Bitesize 3 · Trace an agent in Langfuse",
+      "exercises": [
+        {
+          "id": "trace-an-agent",
+          "title": "Trace an agent in Langfuse",
+          "steps": [
+            "03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitesize-4",
+      "title": "Bitesize 4 · An MCP tool in 50 lines",
+      "exercises": [
+        {
+          "id": "mcp-tool",
+          "title": "An MCP tool in 50 lines",
+          "steps": [
+            "04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bitesize-5",
+      "title": "Bitesize 5 · Redact before you prompt",
+      "exercises": [
+        {
+          "id": "redact-before-you-prompt",
+          "title": "Redact before you prompt",
+          "steps": [
+            "05"
+          ]
+        }
+      ]
+    }
+  ]
+}

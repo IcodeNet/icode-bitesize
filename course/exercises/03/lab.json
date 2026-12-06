@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "title": "Trace an agent in Langfuse",
+  "description": "Learn how Langfuse models a run as traces, spans, generations and scores, then rebuild a trace tree from flat export rows and find its cost, latency and slowest span.",
+  "runtime": "node",
+  "entry": "index.ts",
+  "testScript": "test",
+  "testArgs": [
+    "--run"
+  ],
+  "task": "Implement buildTree, totals and slowestSpan in index.ts, then run the tests."
+}
