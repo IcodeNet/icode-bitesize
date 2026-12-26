@@ -99,7 +99,7 @@ Add a second tool with a required string argument and an optional boolean, and w
 
 ## Further reading
 
-- [Model Context Protocol documentation](https://modelcontextprotocol.io)
+- [Model Context Protocol documentation](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)
 - [MCP specification: tools (revision 2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
 - [MCP specification changelog (revision 2026-07-28)](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)
